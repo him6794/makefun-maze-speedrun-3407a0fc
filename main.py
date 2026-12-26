@@ -12,8 +12,14 @@ import sys
 def shortest(grid, R, C, start, goal):
     if start == goal:
         return 0
-    seen_a = bytearray(R * C)
-    seen_b = bytearray(R * C)
+    W = C + 2
+    flat = bytearray(b'#' * (W * (R + 2)))
+    for r, row in enumerate(grid):
+        flat[(r + 1) * W + 1:(r + 1) * W + 1 + C] = row[:C]
+    start = (start // C + 1) * W + 1 + (start % C)
+    goal = (goal // C + 1) * W + 1 + (goal % C)
+    seen_a = bytearray(W * (R + 2))
+    seen_b = bytearray(W * (R + 2))
     seen_a[start] = 1
     seen_b[goal] = 1
     front_a = {start}
@@ -24,12 +30,8 @@ def shortest(grid, R, C, start, goal):
             da += 1
             nxt = set()
             for p in front_a:
-                r, c = divmod(p, C)
-                for q in (p - C, p + C, p - 1, p + 1):
-                    if q < 0 or q >= R * C or seen_a[q]:
-                        continue
-                    qr, qc = divmod(q, C)
-                    if abs(qr - r) + abs(qc - c) != 1 or grid[qr][qc] == 35:  # '#'
+                for q in (p - W, p + W, p - 1, p + 1):
+                    if seen_a[q] or flat[q] == 35:
                         continue
                     if seen_b[q]:
                         return da + db
@@ -40,12 +42,8 @@ def shortest(grid, R, C, start, goal):
             db += 1
             nxt = set()
             for p in front_b:
-                r, c = divmod(p, C)
-                for q in (p - C, p + C, p - 1, p + 1):
-                    if q < 0 or q >= R * C or seen_b[q]:
-                        continue
-                    qr, qc = divmod(q, C)
-                    if abs(qr - r) + abs(qc - c) != 1 or grid[qr][qc] == 35:
+                for q in (p - W, p + W, p - 1, p + 1):
+                    if seen_b[q] or flat[q] == 35:
                         continue
                     if seen_a[q]:
                         return da + db
