@@ -25,12 +25,14 @@ def shortest(grid, R, C, start, goal):
     front_a = [start]
     front_b = [goal]
     da = db = 0
+    offs = (-W, W, -1, 1)
     while front_a and front_b:
         if len(front_a) <= len(front_b):
             da += 1
             nxt = []
             for p in front_a:
-                for q in (p - W, p + W, p - 1, p + 1):
+                for off in offs:
+                    q = p + off
                     if seen_a[q] or flat[q] == 35:
                         continue
                     if seen_b[q]:
@@ -42,7 +44,8 @@ def shortest(grid, R, C, start, goal):
             db += 1
             nxt = []
             for p in front_b:
-                for q in (p - W, p + W, p - 1, p + 1):
+                for off in offs:
+                    q = p + off
                     if seen_b[q] or flat[q] == 35:
                         continue
                     if seen_a[q]:
