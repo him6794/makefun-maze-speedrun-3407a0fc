@@ -25,33 +25,50 @@ def shortest(grid, R, C, start, goal):
     front_a = [start]
     front_b = [goal]
     da = db = 0
-    offs = (-W, W, -1, 1)
     while front_a and front_b:
         if len(front_a) <= len(front_b):
             da += 1
             nxt = []
+            ap = nxt.append
             for p in front_a:
-                for off in offs:
-                    q = p + off
-                    if seen_a[q] or flat[q] == 35:
-                        continue
-                    if seen_b[q]:
-                        return da + db
-                    seen_a[q] = 1
-                    nxt.append(q)
+                q = p - W
+                if not seen_a[q] and flat[q] != 35:
+                    if seen_b[q]: return da + db
+                    seen_a[q] = 1; ap(q)
+                q = p + W
+                if not seen_a[q] and flat[q] != 35:
+                    if seen_b[q]: return da + db
+                    seen_a[q] = 1; ap(q)
+                q = p - 1
+                if not seen_a[q] and flat[q] != 35:
+                    if seen_b[q]: return da + db
+                    seen_a[q] = 1; ap(q)
+                q = p + 1
+                if not seen_a[q] and flat[q] != 35:
+                    if seen_b[q]: return da + db
+                    seen_a[q] = 1; ap(q)
             front_a = nxt
         else:
             db += 1
             nxt = []
+            ap = nxt.append
             for p in front_b:
-                for off in offs:
-                    q = p + off
-                    if seen_b[q] or flat[q] == 35:
-                        continue
-                    if seen_a[q]:
-                        return da + db
-                    seen_b[q] = 1
-                    nxt.append(q)
+                q = p - W
+                if not seen_b[q] and flat[q] != 35:
+                    if seen_a[q]: return da + db
+                    seen_b[q] = 1; ap(q)
+                q = p + W
+                if not seen_b[q] and flat[q] != 35:
+                    if seen_a[q]: return da + db
+                    seen_b[q] = 1; ap(q)
+                q = p - 1
+                if not seen_b[q] and flat[q] != 35:
+                    if seen_a[q]: return da + db
+                    seen_b[q] = 1; ap(q)
+                q = p + 1
+                if not seen_b[q] and flat[q] != 35:
+                    if seen_a[q]: return da + db
+                    seen_b[q] = 1; ap(q)
             front_b = nxt
     return -1
 
