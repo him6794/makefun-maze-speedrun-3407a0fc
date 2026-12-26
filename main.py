@@ -22,13 +22,13 @@ def shortest(grid, R, C, start, goal):
     seen_b = bytearray(W * (R + 2))
     seen_a[start] = 1
     seen_b[goal] = 1
-    front_a = {start}
-    front_b = {goal}
+    front_a = [start]
+    front_b = [goal]
     da = db = 0
     while front_a and front_b:
         if len(front_a) <= len(front_b):
             da += 1
-            nxt = set()
+            nxt = []
             for p in front_a:
                 for q in (p - W, p + W, p - 1, p + 1):
                     if seen_a[q] or flat[q] == 35:
@@ -36,11 +36,11 @@ def shortest(grid, R, C, start, goal):
                     if seen_b[q]:
                         return da + db
                     seen_a[q] = 1
-                    nxt.add(q)
+                    nxt.append(q)
             front_a = nxt
         else:
             db += 1
-            nxt = set()
+            nxt = []
             for p in front_b:
                 for q in (p - W, p + W, p - 1, p + 1):
                     if seen_b[q] or flat[q] == 35:
@@ -48,7 +48,7 @@ def shortest(grid, R, C, start, goal):
                     if seen_a[q]:
                         return da + db
                     seen_b[q] = 1
-                    nxt.add(q)
+                    nxt.append(q)
             front_b = nxt
     return -1
 
